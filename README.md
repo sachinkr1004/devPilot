@@ -1,4 +1,5 @@
 DevPilot
+
 Ask questions about any GitHub repository and get answers that point to the exact lines of code they came from.
 
 DevPilot is a RAG (retrieval-augmented generation) assistant for codebases. You connect your GitHub account, pick a repository, and DevPilot indexes it. After that you can ask things like "where do we validate the token?" or "how does the retry logic work?" and get an answer that cites the files and line ranges it used, so you can check it instead of just trusting it.
