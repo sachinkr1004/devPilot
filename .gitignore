@@ -1,0 +1,22 @@
+# Dependencies and generated output
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+backend/target/
+**/target/
+coverage/
+build/
+out/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Local tooling and OS files
+.DS_Store
+.idea/
+.vscode/
+*.iml
+*.log
