@@ -8,8 +8,8 @@ import java.util.UUID;
 public record IndexStatusResponse(
     UUID repositoryId,
     IndexStatus indexStatus,
-    int totalFiles,
-    int processedFiles,
+    int filesTotal,
+    int filesProcessed,
     int chunkCount,
     Instant indexedAt,
     String errorMessage) {

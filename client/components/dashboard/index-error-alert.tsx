@@ -65,6 +65,4 @@ export function IndexErrorAlert({ message }: { message: string }) {
       </AlertDescription>
     </Alert>
   );
-} {
-  
 }

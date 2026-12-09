@@ -38,7 +38,7 @@ public class Repository {
   @Column (name = "user_id", nullable = false)
   private UUID userId;
 
-  @Column (name = "gethub_repo_id", nullable = false)
+  @Column (name = "github_repo_id", nullable = false)
   private Long githubRepoId;
 
   @Column (nullable = false, length = 100)

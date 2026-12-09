@@ -40,7 +40,7 @@ const LoginContent = () => {
 
   useEffect(() => {
     if(!isLoading && user){
-      router.replace(next.startsWith("/") ? next : "dashboard");
+      router.replace(next.startsWith("/") ? next : "/dashboard");
     }
   }, [user, isLoading, next, router]);
 

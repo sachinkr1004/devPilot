@@ -33,7 +33,7 @@ public class GithubApiClient {
           .get()
           .uri(uriBuilder -> uriBuilder
               .path("/user/repos")
-              .queryParam("affiliation", "owner, collaborator, organization_member")
+              .queryParam("affiliation", "owner,collaborator,organization_member")
               .queryParam("sort", "updated")
               .queryParam("per_page", 100)
               .queryParam("page", currentPage)
@@ -63,7 +63,15 @@ public class GithubApiClient {
   public String getFileContent(String accessToken, String owner, String repo, String path) {
     Map<String, Object> body = client(accessToken)
         .get()
-        .uri("/repos/{owner}/{repo}/contents/{path}", owner, repo, path)
+        .uri(uriBuilder -> {
+          var builder = uriBuilder.path("/repos/{owner}/{repo}/contents");
+          for (String segment : path.split("/")) {
+            if (!segment.isEmpty()) {
+              builder.pathSegment(segment);
+            }
+          }
+          return builder.build(owner, repo);
+        })
         .retrieve()
         .body(MAP);
     if (body == null) {

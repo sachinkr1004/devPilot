@@ -22,7 +22,7 @@ public record RepositoryResponse (
     IndexStatus indexStatus,
     Instant indexedAt,
     int chunkCount,
-    int totalFiles,
-    int processedFiles,
+    int filesTotal,
+    int filesProcessed,
     String errorMessage){
 }
