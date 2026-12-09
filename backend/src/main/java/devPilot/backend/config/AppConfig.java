@@ -27,7 +27,7 @@ public class AppConfig {
     return new BeanPostProcessor() {
       @Override
       public Object postProcessAfterInitialization(Object bean, String beanName) {
-        if ("dataSource".equals(beanName) && bean instanceof DataSource dataSource) {
+        if (bean instanceof DataSource dataSource) {
           try (Connection conn = dataSource.getConnection();
               Statement st = conn.createStatement()) {
             st.execute("""
