@@ -20,6 +20,12 @@ export function setAuthCookie(authed: boolean) {
 export function useCurrentUser() {
   return useQuery({
     queryKey: queryKeys.auth.me(),
+    retry: (failureCount, error) => {
+      if (error instanceof ApiError && error.status === 401) {
+        return false;
+      }
+      return failureCount < 2;
+    },
     queryFn: async () => {
       try {
         const user = await api.me();
